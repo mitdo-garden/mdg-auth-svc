@@ -195,7 +195,7 @@ func (h *AuthHandler) Logout(c fiber.Ctx) error {
 	return c.SendStatus(fiber.StatusNoContent)
 }
 
-// JWKS — GET /.well-known/jwks.json
+// JWKS — GET /auth/.well-known/jwks.json
 func (h *AuthHandler) JWKS(c fiber.Ctx) error {
 	c.Set("Cache-Control", "public, max-age=60, must-revalidate")
 	c.Set("Content-Type", "application/json")

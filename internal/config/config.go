@@ -299,7 +299,7 @@ func findProjectRoot() string {
 // ValidateMySQL checks MySQL configuration after Vault KV / Secrets Manager / env filled it.
 func (c *Config) ValidateMySQL() error {
 	if strings.TrimSpace(c.MySQLDSN) == "" {
-		return fmt.Errorf("mysql configuration is required (MYSQL_* env or secrets backend)")
+		return fmt.Errorf("mysql configuration is required (MYSQL_DSN or MYSQL_* env or secrets backend)")
 	}
 	return nil
 }

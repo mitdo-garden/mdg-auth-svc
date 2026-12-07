@@ -183,3 +183,11 @@ func TestApplyAppSecretsMySQL(t *testing.T) {
 		t.Fatalf("dsn=%s", cfg.MySQLDSN)
 	}
 }
+
+func TestValidateMySQLMissing(t *testing.T) {
+	cfg := &Config{}
+	err := cfg.ValidateMySQL()
+	if err == nil || !strings.Contains(err.Error(), "MYSQL_DSN or MYSQL_* env or secrets backend") {
+		t.Fatalf("err=%v", err)
+	}
+}

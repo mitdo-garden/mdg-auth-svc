@@ -1,6 +1,6 @@
 # JWT signing & app secrets (mdg-auth-svc)
 
-Access tokens are **ES256** (ECDSA P-256) JWTs. The private key **never** lives in the app process — signing is delegated to either **HashiCorp Vault Transit** or **AWS KMS**. Other Mitdo services never call Vault or KMS; they verify with publics from `GET /.well-known/jwks.json` (`pkg/jwks`).
+Access tokens are **ES256** (ECDSA P-256) JWTs. The private key **never** lives in the app process — signing is delegated to either **HashiCorp Vault Transit** or **AWS KMS**. Other Mitdo services never call Vault or KMS; they verify with publics from `GET /auth/.well-known/jwks.json` (`pkg/jwks`).
 
 Switch backends with config or env:
 
@@ -41,7 +41,7 @@ sequenceDiagram
   KMS-->>Auth: ES256 signature
   Auth-->>Other: JWT cookie or Bearer
 
-  Other->>Auth: GET /.well-known/jwks.json
+  Other->>Auth: GET /auth/.well-known/jwks.json
   Other->>Other: verify via pkg/jwks
 ```
 
@@ -242,7 +242,7 @@ kms:
 ## Consumers
 
 ```go
-cl, _ := jwks.NewClient("http://localhost:8080/.well-known/jwks.json")
+cl, _ := jwks.NewClient("http://localhost:8080/auth/.well-known/jwks.json")
 v := jwks.NewVerifier(cl, "mdg-auth-svc")
 ```
 

@@ -274,8 +274,8 @@ KMS_KID=kms-prd-1
 KMS_SECRETS_ID=mdg-auth/prd
 
 FRONTEND_URL=https://app.example
-GOOGLE_CALLBACK_URL=https://api.example/v1/auth/google/callback
-GITHUB_CALLBACK_URL=https://api.example/v1/auth/github/callback
+GOOGLE_CALLBACK_URL=https://api.example/auth/google/callback
+GITHUB_CALLBACK_URL=https://api.example/auth/github/callback
 EOF
 
 sudo chmod 600 /etc/mdg-auth-svc.env
@@ -286,8 +286,8 @@ Do not commit this file. Keep the actual domain, callback URLs, database host, a
 
 OAuth callback URLs must match the provider application configuration:
 
-- Google: `https://api.example/v1/auth/google/callback`
-- GitHub: `https://api.example/v1/auth/github/callback`
+- Google: `https://api.example/auth/google/callback`
+- GitHub: `https://api.example/auth/github/callback`
 
 The container is started with:
 
@@ -351,7 +351,7 @@ docker ps --filter name=^/mdg-auth-svc$
 docker logs --tail 100 mdg-auth-svc
 curl -fsS http://127.0.0.1:8080/
 curl -fsS http://127.0.0.1:8080/healthz
-curl -fsS http://127.0.0.1:8080/.well-known/jwks.json
+curl -fsS http://127.0.0.1:8080/auth/.well-known/jwks.json
 ```
 
 Confirm:

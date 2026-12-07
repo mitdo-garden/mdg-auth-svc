@@ -14,7 +14,7 @@ Then:
 
 ```bash
 curl http://127.0.0.1:5001/healthz
-curl http://127.0.0.1:5001/.well-known/jwks.json
+curl http://127.0.0.1:5001/auth/.well-known/jwks.json
 ```
 
 | Service | Host port |

@@ -13,6 +13,7 @@ github:
 
 jwt:
   access_ttl_seconds: 600
+  reload_interval_seconds: 3600
 
 frontend:
   url: ${FRONTEND_URL:https://mitdo.cloud}

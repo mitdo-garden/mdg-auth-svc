@@ -22,6 +22,8 @@ func TestAllowed(t *testing.T) {
 		{"http://mitdo.tech:5173", false, false},
 		{"http://evil.example:5173", true, false},
 		{"", true, false},
+		{"https://mitdo.cloud", false, true},
+		{"https://www.mitdo.cloud", false, true},
 	}
 	for _, tc := range cases {
 		if got := Allowed(tc.origin, frontend, tc.lan); got != tc.allowed {
@@ -31,8 +33,8 @@ func TestAllowed(t *testing.T) {
 }
 
 func TestRewriteCallback(t *testing.T) {
-	const configured = "http://localhost:8080/v1/auth/google/callback"
-	if got := RewriteCallback(configured, "mitdo.tech"); got != "http://mitdo.tech:8080/v1/auth/google/callback" {
+	const configured = "http://localhost:8080/auth/google/callback"
+	if got := RewriteCallback(configured, "mitdo.tech"); got != "http://mitdo.tech:8080/auth/google/callback" {
 		t.Fatalf("domain: %s", got)
 	}
 	if got := RewriteCallback(configured, "localhost"); got != configured {

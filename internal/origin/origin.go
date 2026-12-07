@@ -11,22 +11,29 @@ import (
 func Allowed(origin, frontendURL string, allowLAN bool) bool {
 	origin = strings.TrimRight(strings.TrimSpace(origin), "/")
 	frontendURL = strings.TrimRight(strings.TrimSpace(frontendURL), "/")
-	if origin == "" || frontendURL == "" {
+	if origin == "" {
 		return false
 	}
-	if origin == frontendURL {
+	if frontendURL != "" && origin == frontendURL {
 		return true
 	}
-	if !allowLAN {
+
+	got, err2 := url.Parse(origin)
+	if err2 == nil && got.Hostname() != "" && onPublicDomain(got.Hostname()) {
+		if strings.EqualFold(got.Scheme, "https") {
+			return true
+		}
+		if allowLAN && strings.EqualFold(got.Scheme, "http") {
+			return true
+		}
+		return false
+	}
+	if !allowLAN || frontendURL == "" {
 		return false
 	}
 	want, err := url.Parse(frontendURL)
-	got, err2 := url.Parse(origin)
-	if err != nil || err2 != nil || want.Scheme == "" || got.Hostname() == "" {
+	if err != nil || want.Scheme == "" || got.Hostname() == "" {
 		return false
-	}
-	if onPublicDomain(got.Hostname()) {
-		return true
 	}
 	if !strings.EqualFold(got.Scheme, want.Scheme) || got.Port() != want.Port() {
 		return false

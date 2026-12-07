@@ -85,7 +85,7 @@ Full detail: [`docs/jwt-signing.md`](docs/jwt-signing.md) · [`deploy/aws/README
 | `POST` | `/auth/:provider/token` | no | `{ "code" }` → tokens |
 | `POST` | `/auth/refresh` | refresh | Rotate refresh + new access |
 | `GET` | `/me` | access | Current user |
-| `GET` | `/.well-known/jwks.json` | no | JWKS |
+| `GET` | `/auth/.well-known/jwks.json` | no | JWKS |
 | `POST` | `/auth/logout` | no | Revoke + clear cookies |
 | `GET` | `/healthz` | no | Liveness |
 
@@ -94,12 +94,12 @@ Access: short-lived ES256 JWT (`kid` from Transit version or `kms.kid`). Refresh
 Other services:
 
 ```go
-cl, _ := jwks.NewClient("http://localhost:8080/.well-known/jwks.json")
+cl, _ := jwks.NewClient("http://localhost:8080/auth/.well-known/jwks.json")
 v := jwks.NewVerifier(cl, "mdg-auth-svc")
 ```
 
 ## Mitdo UI
 
-1. OAuth redirect URIs → `http://localhost:8080/v1/auth/{google\|github}/callback`
-2. `make run-dev` here; UI `npm run dev`
-3. UI calls `:8080/v1/*` with credentials (`VITE_API_BASE_URL`)
+1. OAuth redirect URIs → `http://localhost:8080/auth/{google\|github}/callback`
+2. Run mdg-auth-svc on `:8080`
+3. UI calls `:8080/auth/*` with credentials (`VITE_API_BASE_URL`)
